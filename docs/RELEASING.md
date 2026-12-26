@@ -98,9 +98,9 @@ and before tagging.
 mix new tried --sup && cd tried
 # add {:igniter, "~> 0.6", only: [:dev, :test]} to mix.exs
 mix deps.get
-mix igniter.install timeless_beam_acct@github:awksedgreep/timeless_beam_acct --yes
+mix igniter.install timeless_beam_acct@github:TimelessMetrics/timeless_beam_acct --yes
 mix run -e 'IO.inspect(TimelessBeamAcct.running?())'              # false
-mix igniter.install timeless_beam_acct@github:awksedgreep/timeless_beam_acct --yes \
+mix igniter.install timeless_beam_acct@github:TimelessMetrics/timeless_beam_acct --yes \
   --always-on --metrics-url http://127.0.0.1:1 --logs-url http://127.0.0.1:1 --traces-url http://127.0.0.1:1
 mix run -e 'TimelessBeamAcct.tick(); TimelessBeamAcct.diagnostics()' # running
 MIX_ENV=test mix run -e 'IO.inspect(TimelessBeamAcct.running?())'  # false

@@ -69,7 +69,7 @@ These are measurements, and they change the plan.
 
 | # | Learned | Where | Consequence |
 | --- | --- | --- | --- |
-| L1 | A collector left running is not light on the planes. Per-process series come and go, and a node like `bench/watch_node.exs` makes some 43 new ones a minute. After two days, 140,000 series; on timeless-libsql 0.8.5 the planes broke well before that (#93), and on 0.8.6 the sweep's cost rose with the series (#97, fixed in 0.8.7) | DESIGN.md, "How many series that is, over time" | A collector is something run for a while and stopped: a **recording**. That is the page's whole model (D5, D6) |
+| L1 | A collector left running is not light on the planes. Per-process series come and go, and a node like `bench/watch_node.exs` makes some 43 new ones a minute. After two days, 140,000 series; on timeless-sqlite 0.8.5 the planes broke well before that (#93), and on 0.8.6 the sweep's cost rose with the series (#97, fixed in 0.8.7) | DESIGN.md, "How many series that is, over time" | A collector is something run for a while and stopped: a **recording**. That is the page's whole model (D5, D6) |
 | L2 | What a recording costs the node: 4 to 6% of one core on a node ending 65 processes a second, measured as the node with the collector and without it | README, "Cost" | The page can say so before a recording is started (C1) |
 | L3 | What a recording costs the planes: about 4.4 bytes a sample, 45 a record, 40 a span, on 0.8.6. An hour of the bench node is about 25 MiB | README, "Cost" | The page can say how large a recording is, and will be (C1, C2) |
 | L4 | A moment of a large store is slow if asked for in one question: a `__name__` pattern walks the whole catalog (#95). Asked a metric at a time, by name, and only for the tiers a view shows, it is 15 ms on 80,000 series | `TimelessBeamAcct.Watch.Planes.at/4` | The page reads the past the way `watch` does, and does not write its own queries (B4) |
@@ -333,7 +333,7 @@ Depends on A1–A3, A5, B1–B4.
 - [x] **C3 — The list.** (S) The recordings of the store (A3), the last
   first, with their size from the planes' own counts.
 - [ ] **C5 — Remove a recording.** (S) Waits on the planes being able to
-  delete by labels and a time range (timeless-libsql #117). Then a
+  delete by labels and a time range (timeless-sqlite #117). Then a
   confirmed Remove on each recording, saying what it frees, and
   `mix timeless_beam_acct.recordings --delete ID`. Not offered before:
   hiding one would free nothing and leave the storage counting it.

@@ -1,9 +1,9 @@
 # timeless_beam_acct
 
 **Process accounting history for a running BEAM, in
-[Timeless](https://github.com/awksedgreep/timeless-libsql).**
+[Timeless](https://github.com/TimelessMetrics/timeless-sqlite).**
 
-What [timeless-acct](https://github.com/awksedgreep/timeless-acct) is to a
+What [timeless-acct](https://github.com/TimelessMetrics/timeless-acct) is to a
 Linux host, this is to a node. `timeless_beam_acct` records six things:
 
 - what **sar** would record of a node: schedulers, run queues, memory,
@@ -21,7 +21,7 @@ Linux host, this is to a node. `timeless_beam_acct` records six things:
   that grew long.
 
 It stores them in Timeless, so they can be put on a
-[Timeless canvas](https://github.com/awksedgreep/timeless_canvas) and the
+[Timeless canvas](https://github.com/TimelessMetrics/timeless_canvas) and the
 timeline dragged back: what was this node doing, and which process was
 doing it, at 03:12 last Tuesday.
 
@@ -279,7 +279,7 @@ along it is, **Stop**, and **+1 hour**; and the recordings the logs plane
 has, with how each ended.
 
 ![A recording of shop@ohm running, twelve minutes in, with the recordings
-and what the planes hold under it](https://raw.githubusercontent.com/awksedgreep/timeless_beam_acct/main/docs/images/dashboard-running.png)
+and what the planes hold under it](https://raw.githubusercontent.com/TimelessMetrics/timeless_beam_acct/main/docs/images/dashboard-running.png)
 
 A node being recorded: started from this dashboard, in another node,
 and to end by itself at 13:42. Under it the recordings, and what the
@@ -287,13 +287,13 @@ planes hold and how small: exit records and spans at 10:1 and 16:1, the
 indexes beside them on disk and not in the figure.
 
 ![The form that starts a recording: for how long, now or at a time, and
-what to keep](https://raw.githubusercontent.com/awksedgreep/timeless_beam_acct/main/docs/images/dashboard-record.png)
+what to keep](https://raw.githubusercontent.com/TimelessMetrics/timeless_beam_acct/main/docs/images/dashboard-record.png)
 
 With none running, the form: for how long, now or at a time of the
 node's, and what to keep. A recording ends by itself, a day at most.
 
 ![A recording opened: the timeline of it, the node at the moment picked,
-and its groups by work](https://raw.githubusercontent.com/awksedgreep/timeless_beam_acct/main/docs/images/dashboard-recording.png)
+and its groups by work](https://raw.githubusercontent.com/TimelessMetrics/timeless_beam_acct/main/docs/images/dashboard-recording.png)
 
 A recording opened, at its end: the timeline across the top, red where a
 process raised and yellow where one was killed, and the groups as of the
@@ -635,7 +635,7 @@ as nothing. Their last samples are true whatever the window.
 ### To the stores in the node
 
 An application that already has the Timeless stores in it, through
-[timeless_phoenix](https://github.com/awksedgreep/timeless_phoenix) or on
+[timeless_phoenix](https://github.com/TimelessMetrics/timeless_phoenix) or on
 its own, can be accounted into them, with no server and no network:
 
 ```elixir
@@ -1175,7 +1175,7 @@ not described, which is six microseconds and nothing on the wire.
 
 **What the planes make of it**: `bench/compression.exs`, which is an
 hour of a node of five hundred processes doing twelve kinds of thing, 65
-of them ending every second, sent to planes of timeless-libsql 0.8.5.
+of them ending every second, sent to planes of timeless-sqlite 0.8.5.
 `bench/compression_report.py` reads what they stored.
 
 | | sent | each, on the wire | each, stored | with its index | smaller by |
@@ -1189,7 +1189,7 @@ of them ending every second, sent to planes of timeless-libsql 0.8.5.
 index included.** Of the compressed data alone, and without the index,
 it is 95% (20:1), and of samples 97% (30:1).
 
-Those are of timeless-libsql 0.8.5, whose planes compressed each
+Those are of timeless-sqlite 0.8.5, whose planes compressed each
 reading's chunk by itself and merged nothing. 0.8.6 merges them, and
 six hours of the same node against it stored 5.25M samples in 85 to a
 chunk: **0.9 bytes a sample** of data, **4.4 with its index**, which is
@@ -1272,7 +1272,7 @@ and `:traces_token`.
 
 ## Reporting a problem
 
-[Issues](https://github.com/awksedgreep/timeless_beam_acct/issues) are
+[Issues](https://github.com/TimelessMetrics/timeless_beam_acct/issues) are
 where. What will be asked for is what this prints, from a shell on the
 node or from a terminal:
 
@@ -1314,7 +1314,7 @@ that was read: `:observer`, `:recon`, or the application's own count.
   menu, and nothing for it to list or record to.
 - **Removing a recording.** It waits on the planes being able to remove
   what a recording wrote
-  ([timeless-libsql #117](https://github.com/awksedgreep/timeless-libsql/issues/117)).
+  ([timeless-sqlite #117](https://github.com/TimelessMetrics/timeless-sqlite/issues/117)).
 - **A page that only reads.** Who may record is the router's to say
   ([Securing it](#securing-it)); the page has no switch of its own.
 - **Memory a process holds outside its heap.** Large binaries are counted
@@ -1391,7 +1391,7 @@ works on that machine are. For planes that require a token there are
 
 The tests ask nothing of the planes of the machine they run on.
 
-[docs/RELEASING.md](https://github.com/awksedgreep/timeless_beam_acct/blob/main/docs/RELEASING.md) is what is run before a version is
+[docs/RELEASING.md](https://github.com/TimelessMetrics/timeless_beam_acct/blob/main/docs/RELEASING.md) is what is run before a version is
 tagged: the suite on each OTP, the planes, and what a person will do
 first.
 

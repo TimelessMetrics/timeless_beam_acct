@@ -2,7 +2,7 @@ defmodule TimelessBeamAcct.MixProject do
   use Mix.Project
 
   @version "0.4.0"
-  @source_url "https://github.com/awksedgreep/timeless_beam_acct"
+  @source_url "https://github.com/TimelessMetrics/timeless_beam_acct"
 
   def project do
     [

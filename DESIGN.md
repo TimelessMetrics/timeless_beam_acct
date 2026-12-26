@@ -4,7 +4,7 @@ Why timeless_beam_acct is shaped the way it is. The README says what it
 does; this says what was decided, and what the decision cost.
 
 It is the counterpart, for a node, of
-[timeless-acct](https://github.com/awksedgreep/timeless-acct) for a host,
+[timeless-acct](https://github.com/TimelessMetrics/timeless-acct) for a host,
 and where a decision was made there it is followed here. What is written
 below is mostly where a node is not a host.
 
@@ -177,7 +177,7 @@ collector, and the README has what each says when nothing is said to it.
 
 What was asked is whether a store that a collector writes to grows to a
 size and stays there. It was tried: three metrics planes of
-timeless-libsql 0.8.5 told to keep samples for ninety seconds, one with
+timeless-sqlite 0.8.5 told to keep samples for ninety seconds, one with
 no rollups, one keeping a rollup of a minute for five minutes, and one
 keeping it for thirty days. Each was given six thousand series for a
 minute, a thousand new ones every ten seconds, and after that only

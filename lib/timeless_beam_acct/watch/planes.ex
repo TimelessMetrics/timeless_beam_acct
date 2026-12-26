@@ -283,7 +283,7 @@ defmodule TimelessBeamAcct.Watch.Planes do
   # A moment is asked for a metric at a time, by name, and the questions
   # are asked together. One question for all of them, with a pattern for
   # the name, costs the plane a walk of its whole catalog
-  # (timeless-libsql #95): a quarter of a second at fifty thousand series,
+  # (timeless-sqlite #95): a quarter of a second at fifty thousand series,
   # where a name is a lookup.
   @at_once 8
 
