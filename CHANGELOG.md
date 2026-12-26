@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- Point package metadata and repository links at the `TimelessMetrics`
+  organization. No runtime changes.
+
 ## 0.4.0
 
 What is recorded is read back from VictoriaMetrics, VictoriaLogs, and
